@@ -9,12 +9,11 @@
 <body>
     <header class="site-header">
         <a asp-controller="Calculator" asp-action="Index">Калькулятор</a>
+        <span class="monitoring-label">OpenTelemetry monitoring</span>
     </header>
-    <main class="container">
-        @RenderBody()
-    </main>
+    <main class="container">@RenderBody()</main>
     <footer class="site-footer">
-        ФИО студента: Рыбак Арсений Дмитриевич | Номер группы: НМТ-433901
+        ФИО студента: Рыбак Арсений Дмитриевич | Группа: НМТ-433901
     </footer>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

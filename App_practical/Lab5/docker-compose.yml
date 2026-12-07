@@ -1,0 +1,8 @@
+services:
+  web:
+    container_name: web-app-calculator-lab5-17
+    hostname: app
+    build: Calculator/
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:6017:5017"

@@ -2,7 +2,6 @@ namespace Calculator.Models;
 
 public static class CalculatorLibrary
 {
-    /// <summary>Выполняет одну из четырёх основных арифметических операций.</summary>
     public static double CalculateOperation(double num1, double num2, Operation operation)
     {
         return operation switch

@@ -1,0 +1,37 @@
+groups:
+  - name: calculator-availability
+    rules:
+      - alert: CalculatorApplicationDown
+        expr: up{job="aspnet-core-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Приложение Calculator недоступно"
+          description: "Prometheus не получает метрики от Calculator более одной минуты."
+
+  - name: calculator-performance
+    rules:
+      - alert: HighResponseTime
+        expr: |
+          (
+            sum(rate(http_server_request_duration_seconds_sum[5m]))
+            /
+            clamp_min(sum(rate(http_server_request_duration_seconds_count[5m])), 1e-9)
+          ) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокое время отклика Calculator"
+          description: "Среднее время обработки HTTP-запросов превышает 0.5 секунды."
+
+      - alert: HighServerErrorRate
+        expr: |
+          sum(increase(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m])) > 5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Повышенное количество ошибок HTTP 5xx"
+          description: "За последние пять минут зарегистрировано более пяти серверных ошибок."

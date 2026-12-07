@@ -3,37 +3,34 @@
     var selectedOperation = ViewBag.Operation as string ?? "Add";
 }
 
-<section class="calculator-card">
-    <h1>ВАУ калькулятор</h1>
+<div class="calculator-card">
+    <h1>Простой калькулятор</h1>
     <p class="subtitle">Введите два числа и выберите арифметическую операцию.</p>
 
-    <form method="post" asp-controller="Calculator" asp-action="Index">
+    <form asp-controller="Calculator" asp-action="Index" method="post">
         @Html.AntiForgeryToken()
-
         <label for="num1">Первое число</label>
-        <input id="num1" type="number" step="any" name="num1" value="@(ViewBag.Num1 ?? "")" required />
-
-        <label for="operation">Операция</label>
-        <select id="operation" name="operation" required>
-            <option value="Add" selected="@(selectedOperation == "Add")">Сложение (+)</option>
-            <option value="Subtract" selected="@(selectedOperation == "Subtract")">Вычитание (-)</option>
-            <option value="Multiply" selected="@(selectedOperation == "Multiply")">Умножение (*)</option>
-            <option value="Divide" selected="@(selectedOperation == "Divide")">Деление (/)</option>
-        </select>
+        <input id="num1" name="num1" type="number" step="any" value="@(ViewBag.Num1 ?? 0)" required />
 
         <label for="num2">Второе число</label>
-        <input id="num2" type="number" step="any" name="num2" value="@(ViewBag.Num2 ?? "")" required />
+        <input id="num2" name="num2" type="number" step="any" value="@(ViewBag.Num2 ?? 0)" required />
 
+        <label for="operation">Операция</label>
+        <select id="operation" name="operation">
+            <option value="Add" selected="@(selectedOperation == "Add")">Сложение (+)</option>
+            <option value="Subtract" selected="@(selectedOperation == "Subtract")">Вычитание (−)</option>
+            <option value="Multiply" selected="@(selectedOperation == "Multiply")">Умножение (×)</option>
+            <option value="Divide" selected="@(selectedOperation == "Divide")">Деление (÷)</option>
+        </select>
         <button type="submit">Рассчитать</button>
     </form>
 
     @if (ViewBag.Error is string error && !string.IsNullOrWhiteSpace(error))
     {
-        <p class="error-message">@error</p>
+        <div class="error-message" role="alert">@error</div>
     }
-
     @if (ViewBag.Result is string result)
     {
-        <p class="result-message">Результат операции: <strong>@result</strong></p>
+        <div class="result-message"><strong>Результат операции:</strong> @result</div>
     }
-</section>
+</div>
