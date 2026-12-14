@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetalEnergy — расчёт энергетической эффективности</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="container">
+    <div class="brand">Metal<span>Energy</span></div>
+    <p>Расчёт энергетической эффективности нагревательных печей</p>
+  </div></header>
+  <main class="container">
+    <section class="intro">
+      <h1>Расчёт энергобаланса нагрева</h1>
+      <p>Введите параметры нагрева. Результат будет сохранён в MariaDB.</p>
+      <div id="db-status" class="status" role="status">Проверка соединения с базой данных…</div>
+    </section>
+    <section class="panel">
+      <h2>Исходные данные</h2>
+      <form id="calculation-form">
+        <div class="form-grid">
+          <label>Масса металла, кг<input name="chargeMassKg" type="number" min="0.001" step="0.001" value="1000" required></label>
+          <label>Начальная температура, °C<input name="initialTempC" type="number" step="0.01" value="20" required></label>
+          <label>Конечная температура, °C<input name="finalTempC" type="number" step="0.01" value="820" required></label>
+          <label>Расход топлива, м³<input name="fuelConsumptionM3" type="number" min="0.001" step="0.001" value="100" required></label>
+          <label>Теплота сгорания, МДж/м³<input name="fuelHeatingValueMjM3" type="number" min="0.001" step="0.001" value="10" required></label>
+          <label>Продолжительность нагрева, ч<input name="heatingDurationHours" type="number" min="0.01" step="0.01" value="2.5" required></label>
+        </div>
+        <button type="submit">Рассчитать и сохранить</button>
+        <p id="form-message" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="result-panel" class="panel result-panel" hidden>
+      <h2>Результат расчёта</h2>
+      <div class="metrics">
+        <div class="metric"><span>Полезная теплота</span><strong id="metal-heat">—</strong><small>МДж</small></div>
+        <div class="metric"><span>Энергия топлива</span><strong id="fuel-energy">—</strong><small>МДж</small></div>
+        <div class="metric"><span>Удельный расход</span><strong id="specific-energy">—</strong><small>МДж/т</small></div>
+        <div class="metric"><span>Расчётный КПД</span><strong id="efficiency">—</strong><small>%</small></div>
+        <div class="metric"><span>Оценочные потери</span><strong id="losses">—</strong><small>МДж</small></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Последние расчёты</h2><button id="refresh-button" class="secondary" type="button">Обновить</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Дата</th><th>Масса, кг</th><th>ΔT, °C</th><th>Топливо, м³</th><th>КПД, %</th><th>Удельный расход, МДж/т</th></tr></thead>
+          <tbody id="history-body"><tr><td colspan="7" class="empty">Записи пока отсутствуют.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Учебный прототип в рамках домашней работы по дисциплине «Основы методологии DevOps».</footer>
+  </main>
+</body>
+</html>

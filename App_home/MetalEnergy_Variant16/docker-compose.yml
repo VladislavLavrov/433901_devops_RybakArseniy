@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mariadb:11.4
+    container_name: metalenergy-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-change_root_password}
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-metalenergy}
+      MARIADB_USER: ${MARIADB_USER:-metalenergy}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-change_app_password}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database/init/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: metalenergy-app
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__MetalEnergy: "Server=db;Port=3306;Database=${MARIADB_DATABASE:-metalenergy};User=${MARIADB_USER:-metalenergy};Password=${MARIADB_PASSWORD:-change_app_password};"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  mariadb_data:
