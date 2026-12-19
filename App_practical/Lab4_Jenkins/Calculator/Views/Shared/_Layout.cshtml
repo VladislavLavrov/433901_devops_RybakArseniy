@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Калькулятор</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a asp-controller="Calculator" asp-action="Index">Калькулятор</a>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        ФИО студента: Рыбак Арсений Дмитриевич | Номер группы: НМТ-433901
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
